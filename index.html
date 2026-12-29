@@ -71,6 +71,8 @@ h1{font-family:var(--display);font-weight:700;font-size:1.7rem;letter-spacing:.0
 .tag.up{color:var(--good);background:var(--good-bg)}
 .last{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .last strong{color:var(--ink);font-weight:600}
+.cue{font-size:.92rem;line-height:1.4;padding:8px 11px;border-radius:9px;background:var(--bg)}
+.cue b{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .log{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;align-items:end}
 .log label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:0}
 .log input{font:500 1rem var(--mono);width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
@@ -172,6 +174,21 @@ const PLAN=[
  {d:"Sun",name:"Rest",ex:[]}
 ];
 const NOTES={"Bulgarian split squat (dumbbells)":"Rest your back foot on a bench.","Wide-grip cable row":"Use a wide bar instead of the V-handle.","Dips (assisted) or machine chest press":"Lean forward slightly to work the chest."};
+// Form cues from the coach's review of the program (December 2026), lightly tidied.
+const CUES={
+ "Barbell or Smith bench press":"Hand position is important. I have my ring finger on the band.",
+ "Seated dumbbell shoulder press":"Start the weights on your quads and lift from there, not from the floor.",
+ "Incline dumbbell press":"Same here: start the weights on your quads.",
+ "Cable triceps pushdown":"Lock out your triceps for effectiveness.",
+ "Lat pulldown (or pull-ups)":"Don't use momentum. Keep the movement slow and controlled. If you can't, drop the weight.",
+ "Seated cable row":"Keep your back straight, just like the picture. I use a “C” motion for the movement.",
+ "Single-arm dumbbell row":"Very important: keep your shoulders squared off in the mirror. Move as if you're sticking your hand in your pocket, with full range and a full reach to the floor.",
+ "Face pull":"Reverse crossover.",
+ "Dumbbell curl":"What he's doing in the photo is more like a spider curl: the elbows go back and there is no shoulder movement at all.",
+ "Leg press":"DO NOT lift your hips off the seat.",
+ "Lying leg curl":"Engage your hamstrings, not your lower back.",
+ "Standing calf raise":"Most effective with your knees bent, not straight."
+};
 const keyOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const $=s=>document.querySelector(s);
 let logs={};           // key -> [{d:"YYYY-MM-DD", w:Number, r:"8/8/7", u:"kg"}]
@@ -231,6 +248,7 @@ function renderDay(){
     if(partner){const t=document.createElement("span");t.className="tag pair";t.textContent="Superset with "+partner.split(" (")[0].toLowerCase();tags.appendChild(t)}
     if(readyToAdd(last,range)){const t=document.createElement("span");t.className="tag up";t.textContent="Add weight";tags.appendChild(t)}
     if(NOTES[name]){const t=document.createElement("div");t.className="last";t.textContent=NOTES[name];tags.after(t)}
+    if(CUES[name]){const q=document.createElement("div"),b=document.createElement("b");q.className="cue";b.textContent="Coach's cue";q.append(b,CUES[name]);c.querySelector(".log").before(q)}
     if(!tags.children.length)tags.remove();
     c.querySelectorAll(".last").forEach(el=>{if(!el.textContent)el.innerHTML=last?`Last time: <strong>${last.w} ${last.u||unit}</strong> · ${last.r} · ${fmtDate(last.d)}`:"No sessions logged yet."});
     const hist=c.querySelector(".hist");
